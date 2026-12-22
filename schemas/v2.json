@@ -124,110 +124,9 @@
                 }
             }
         },
-        "/facilities": {
-            "post": {
-                "summary": "Create - Generate a Facility",
-                "tags": [
-                    "Add Facility"
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/FacilityPost"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "parameters": [
-                    {
-                        "name": "Safe-Generate-Mode",
-                        "in": "header",
-                        "required": false,
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "true",
-                                "false"
-                            ],
-                            "example": "false"
-                        },
-                        "description": "Optional header for safe generate mode."
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Successful Post",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/FacilityPatch"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            },
-            "patch": {
-                "summary": "Update - Change Facility Details",
-                "tags": [
-                    "Add Facility"
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/FacilityPatch"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "responses": {
-                    "200": {
-                        "description": "Successful Patch",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/FacilityPatch"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Invalid Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "description": "Plain text explanation of issue",
-                                            "type": "string",
-                                            "example": "Facility code does not exist"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
         "/facilities/{code}": {
             "get": {
-                "summary": "Code - Find A Facility by its Provider Code",
+                "summary": "By Code",
                 "tags": [
                     "Find Facility"
                 ],
@@ -247,6 +146,15 @@
                         "schema": {
                             "$ref": "#/components/schemas/CodeProvider"
                         }
+                    },
+                    {
+                        "name": "includeClosed",
+                        "in": "query",
+                        "required": false,
+                        "description": "Set to true to get the last known details of a closed facility, with a 'closed' block giving the date it closed, where the default answer is 410 Gone.",
+                        "schema": {
+                            "type": "boolean"
+                        }
                     }
                 ],
                 "responses": {
@@ -256,6 +164,130 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Facility"
+                                },
+                                "example": {
+                                    "code": "NLRTMABCD",
+                                    "codeProvider": "BIC",
+                                    "unLocode": "NLRTM",
+                                    "countryCode": "NL",
+                                    "facilityManaged": false,
+                                    "operator": {
+                                        "name": "Rotterdam Terminal Operators"
+                                    },
+                                    "aliasCode": "",
+                                    "facility": {
+                                        "name": "Rotterdam Terminal",
+                                        "address": {
+                                            "street": "Waalhaven Zuidzijde 10",
+                                            "city": "Rotterdam",
+                                            "state": "South Holland",
+                                            "postcode": "3089JH",
+                                            "country": "Netherlands"
+                                        },
+                                        "formattedAddress": "Waalhaven Zuidzijde 10, Rotterdam, South Holland, 3089JH, Netherlands",
+                                        "geographicalCoordinate": {
+                                            "latitude": "51.884",
+                                            "longitude": "4.284"
+                                        },
+                                        "geographicalFeature": {
+                                            "type": "FeatureCollection",
+                                            "features": [
+                                                {
+                                                    "type": "Feature",
+                                                    "geometry": {
+                                                        "type": "Polygon",
+                                                        "coordinates": [
+                                                            [
+                                                                [
+                                                                    4.281,
+                                                                    51.882
+                                                                ],
+                                                                [
+                                                                    4.291,
+                                                                    51.882
+                                                                ],
+                                                                [
+                                                                    4.291,
+                                                                    51.889
+                                                                ],
+                                                                [
+                                                                    4.281,
+                                                                    51.889
+                                                                ],
+                                                                [
+                                                                    4.281,
+                                                                    51.882
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    },
+                                                    "properties": {
+                                                        "category": "FACILITY",
+                                                        "code": "NLRTMABCD",
+                                                        "codeProvider": "BIC",
+                                                        "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                        "version": "2026-06-12"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "Feature",
+                                                    "geometry": {
+                                                        "type": "Point",
+                                                        "coordinates": [
+                                                            4.286,
+                                                            51.8855
+                                                        ]
+                                                    },
+                                                    "properties": {
+                                                        "category": "CENTROID",
+                                                        "code": "NLRTMABCD",
+                                                        "codeProvider": "BIC",
+                                                        "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                        "version": "2026-06-12"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "410": {
+                        "description": "The facility has closed or is no longer in use. Also returned for an alias code of such a facility. A closed facility's code is never given to another facility. When lastKnownDetailsAvailable is true, repeat the request with includeClosed=true for the facility as it last was.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "This facility has closed"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "GBLIVJMDA"
+                                        },
+                                        "codeProvider": {
+                                            "type": "string",
+                                            "example": "BIC"
+                                        },
+                                        "closedAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "example": "2026-11-16T14:05:00Z"
+                                        },
+                                        "lastKnownDetailsAvailable": {
+                                            "type": "boolean"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "message": "This facility has closed",
+                                    "code": "NLRTMOLDY",
+                                    "codeProvider": "BIC",
+                                    "closedAt": "2026-10-02T09:15:00Z",
+                                    "lastKnownDetailsAvailable": true
                                 }
                             }
                         }
@@ -270,7 +302,7 @@
         },
         "/facilities/byLocation/{unLocode}/{codeProvider}": {
             "get": {
-                "summary": "UNLocode - Find Facilities By UNLocode and Code Provider",
+                "summary": "By UN/LOCODE",
                 "description": "Returns facilities at the given UNLocode. By default the full result set is returned as an array; if it is too large for a single response, what fits is returned as the paged envelope with a 'nextToken'. Providing 'limit' (or 'nextToken') switches to paged responses: an object containing 'facilities' (up to 'limit' results, max 1000) and 'nextToken', an opaque token passed back on the next request to continue where the previous page ended ('nextToken' is null on the final page).",
                 "tags": [
                     "Find Facility"
@@ -322,7 +354,119 @@
                                     "items": {
                                         "$ref": "#/components/schemas/Facility"
                                     }
-                                }
+                                },
+                                "example": [
+                                    {
+                                        "code": "NLRTMABCD",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Rotterdam Terminal Operators"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Terminal",
+                                            "address": {
+                                                "street": "Waalhaven Zuidzijde 10",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089JH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Waalhaven Zuidzijde 10, Rotterdam, South Holland, 3089JH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.884",
+                                                "longitude": "4.284"
+                                            },
+                                            "geographicalFeature": {
+                                                "type": "FeatureCollection",
+                                                "features": [
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Polygon",
+                                                            "coordinates": [
+                                                                [
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "FACILITY",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Point",
+                                                            "coordinates": [
+                                                                4.286,
+                                                                51.8855
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "CENTROID",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "code": "NLRTMDEPO",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Maas Depot Services"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Empty Depot",
+                                            "address": {
+                                                "street": "Eemhavenweg 40",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089KH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Eemhavenweg 40, Rotterdam, South Holland, 3089KH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.889",
+                                                "longitude": "4.351"
+                                            },
+                                            "geographicalFeature": {}
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
@@ -336,7 +480,7 @@
         },
         "/facilities/byCountry/{countryCode}/{codeProvider}": {
             "get": {
-                "summary": "Country - Find Facilities By Country Code and Code Provider",
+                "summary": "By Country",
                 "description": "Returns facilities in the given country. By default the full result set is returned as an array; if it is too large for a single response, what fits is returned as the paged envelope with a 'nextToken'. Providing 'limit' (or 'nextToken') switches to paged responses: an object containing 'facilities' (up to 'limit' results, max 1000) and 'nextToken', an opaque token passed back on the next request to continue where the previous page ended ('nextToken' is null on the final page).",
                 "tags": [
                     "Find Facility"
@@ -390,7 +534,119 @@
                                     "items": {
                                         "$ref": "#/components/schemas/Facility"
                                     }
-                                }
+                                },
+                                "example": [
+                                    {
+                                        "code": "NLRTMABCD",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Rotterdam Terminal Operators"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Terminal",
+                                            "address": {
+                                                "street": "Waalhaven Zuidzijde 10",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089JH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Waalhaven Zuidzijde 10, Rotterdam, South Holland, 3089JH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.884",
+                                                "longitude": "4.284"
+                                            },
+                                            "geographicalFeature": {
+                                                "type": "FeatureCollection",
+                                                "features": [
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Polygon",
+                                                            "coordinates": [
+                                                                [
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "FACILITY",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Point",
+                                                            "coordinates": [
+                                                                4.286,
+                                                                51.8855
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "CENTROID",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "code": "NLRTMDEPO",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Maas Depot Services"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Empty Depot",
+                                            "address": {
+                                                "street": "Eemhavenweg 40",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089KH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Eemhavenweg 40, Rotterdam, South Holland, 3089KH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.889",
+                                                "longitude": "4.351"
+                                            },
+                                            "geographicalFeature": {}
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
@@ -404,7 +660,7 @@
         },
         "/facilities/byLastUpdated/{codeProvider}": {
             "get": {
-                "summary": "Find Facilities Last Updated Within a Date Range",
+                "summary": "By Last Updated",
                 "description": "Returns facilities whose last updated datetime falls within the provided range. Both 'updatedAfter' and 'updatedBefore' must be provided and may be no more than six months apart; a wider range returns a validation error. Values may be an ISO 8601 date (YYYY-MM-DD) or datetime; a date-only 'updatedBefore' is inclusive of the whole day. Each returned facility includes a 'lastUpdated' datetime. By default the full result set is returned as an array; if it is too large for a single response, what fits is returned as the paged envelope with a 'nextToken'. Optionally pass 'geofenced=true' to return only facilities with a geofence, or 'geofenced=false' for only facilities without one. Providing 'limit' (or 'nextToken') switches to paged responses: an object containing 'facilities' (up to 'limit' results, max 1000) and 'nextToken', an opaque token passed back on the next request to continue where the previous page ended ('nextToken' is null on the final page).",
                 "tags": [
                     "Find Facility"
@@ -494,7 +750,121 @@
                                             }
                                         ]
                                     }
-                                }
+                                },
+                                "example": [
+                                    {
+                                        "code": "NLRTMABCD",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "lastUpdated": "2026-11-18T10:40:31.482915Z",
+                                        "operator": {
+                                            "name": "Rotterdam Terminal Operators"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Terminal",
+                                            "address": {
+                                                "street": "Waalhaven Zuidzijde 10",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089JH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Waalhaven Zuidzijde 10, Rotterdam, South Holland, 3089JH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.884",
+                                                "longitude": "4.284"
+                                            },
+                                            "geographicalFeature": {
+                                                "type": "FeatureCollection",
+                                                "features": [
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Polygon",
+                                                            "coordinates": [
+                                                                [
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "FACILITY",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Point",
+                                                            "coordinates": [
+                                                                4.286,
+                                                                51.8855
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "CENTROID",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "code": "NLRTMDEPO",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "lastUpdated": "2026-11-20T08:12:05.103344Z",
+                                        "operator": {
+                                            "name": "Maas Depot Services"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Empty Depot",
+                                            "address": {
+                                                "street": "Eemhavenweg 40",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089KH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Eemhavenweg 40, Rotterdam, South Holland, 3089KH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.889",
+                                                "longitude": "4.351"
+                                            },
+                                            "geographicalFeature": {}
+                                        }
+                                    }
+                                ]
                             }
                         }
                     },
@@ -511,6 +881,9 @@
                                             "example": "Date range between 'updatedAfter' and 'updatedBefore' must not exceed six months"
                                         }
                                     }
+                                },
+                                "example": {
+                                    "message": "Date range between 'updatedAfter' and 'updatedBefore' must not exceed six months"
                                 }
                             }
                         }
@@ -525,7 +898,7 @@
         },
         "/facilities/byName/{countryCode}": {
             "get": {
-                "summary": "Name - Find Facilities By Country Code and Name",
+                "summary": "By Name",
                 "description": "Returns facilities in the given country whose name contains the search term. By default the full result set is returned as an array; if it is too large for a single response, what fits is returned as the paged envelope with a 'nextToken'. Providing 'limit' (or 'nextToken') switches to paged responses: an object containing 'facilities' (up to 'limit' results, max 1000) and 'nextToken', an opaque token passed back on the next request to continue where the previous page ended ('nextToken' is null on the final page).",
                 "tags": [
                     "Find Facility"
@@ -587,7 +960,93 @@
                                     "items": {
                                         "$ref": "#/components/schemas/Facility"
                                     }
-                                }
+                                },
+                                "example": [
+                                    {
+                                        "code": "NLRTMABCD",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Rotterdam Terminal Operators"
+                                        },
+                                        "facility": {
+                                            "name": "Rotterdam Terminal",
+                                            "address": {
+                                                "street": "Waalhaven Zuidzijde 10",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089JH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Waalhaven Zuidzijde 10, Rotterdam, South Holland, 3089JH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.884",
+                                                "longitude": "4.284"
+                                            },
+                                            "geographicalFeature": {
+                                                "type": "FeatureCollection",
+                                                "features": [
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Polygon",
+                                                            "coordinates": [
+                                                                [
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "FACILITY",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Point",
+                                                            "coordinates": [
+                                                                4.286,
+                                                                51.8855
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "CENTROID",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
@@ -601,7 +1060,7 @@
         },
         "/facilities/nearby": {
             "get": {
-                "summary": "Nearby - Find Facilities By Latitude and Longitude",
+                "summary": "Nearby",
                 "tags": [
                     "Find Facility"
                 ],
@@ -701,7 +1160,7 @@
         },
         "/facilities/geofence": {
             "get": {
-                "summary": "Geofence - Use Latitude Longitude to determine if inside a Facility Geofence",
+                "summary": "By Geofence",
                 "tags": [
                     "Find Facility"
                 ],
@@ -772,7 +1231,7 @@
         },
         "/facilities/match": {
             "post": {
-                "summary": "Match - Use Full Facility Details to find Facility",
+                "summary": "By Match",
                 "tags": [
                     "Find Facility"
                 ],
@@ -781,6 +1240,23 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/FacilityMatch"
+                            },
+                            "example": {
+                                "unLocode": "NLRTM",
+                                "facility": {
+                                    "name": "Rotterdam Terminal",
+                                    "address": {
+                                        "street": "Waalhaven Zuidzijde 10",
+                                        "city": "Rotterdam",
+                                        "state": "South Holland",
+                                        "postcode": "3089JH",
+                                        "country": "Netherlands"
+                                    },
+                                    "geographicalCoordinate": {
+                                        "latitude": "51.884",
+                                        "longitude": "4.284"
+                                    }
+                                }
                             }
                         }
                     },
@@ -806,6 +1282,30 @@
                                             }
                                         }
                                     }
+                                },
+                                "example": {
+                                    "matches": [
+                                        {
+                                            "code": "NLRTMABCD",
+                                            "codeProvider": "BIC",
+                                            "unLocode": "NLRTM",
+                                            "facility": {
+                                                "name": "Rotterdam Terminal",
+                                                "address": {
+                                                    "street": "Waalhaven Zuidzijde 10",
+                                                    "city": "Rotterdam",
+                                                    "state": "South Holland",
+                                                    "postcode": "3089JH",
+                                                    "country": "Netherlands"
+                                                },
+                                                "geographicalCoordinate": {
+                                                    "latitude": 51.884,
+                                                    "longitude": 4.284
+                                                }
+                                            },
+                                            "confidence": 0.92
+                                        }
+                                    ]
                                 }
                             }
                         }
@@ -815,7 +1315,7 @@
         },
         "/facilities/search": {
             "get": {
-                "summary": "Search - Use plain text in a Partial Search to find Facility",
+                "summary": "By Search",
                 "tags": [
                     "Find Facility"
                 ],
@@ -875,7 +1375,121 @@
                                             }
                                         ]
                                     }
-                                }
+                                },
+                                "example": [
+                                    {
+                                        "code": "NLRTMABCD",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Rotterdam Terminal Operators"
+                                        },
+                                        "searchScore": 85.0,
+                                        "facility": {
+                                            "name": "Rotterdam Terminal",
+                                            "address": {
+                                                "street": "Waalhaven Zuidzijde 10",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089JH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Waalhaven Zuidzijde 10, Rotterdam, South Holland, 3089JH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.884",
+                                                "longitude": "4.284"
+                                            },
+                                            "geographicalFeature": {
+                                                "type": "FeatureCollection",
+                                                "features": [
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Polygon",
+                                                            "coordinates": [
+                                                                [
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.882
+                                                                    ],
+                                                                    [
+                                                                        4.291,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.889
+                                                                    ],
+                                                                    [
+                                                                        4.281,
+                                                                        51.882
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "FACILITY",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "Feature",
+                                                        "geometry": {
+                                                            "type": "Point",
+                                                            "coordinates": [
+                                                                4.286,
+                                                                51.8855
+                                                            ]
+                                                        },
+                                                        "properties": {
+                                                            "category": "CENTROID",
+                                                            "code": "NLRTMABCD",
+                                                            "codeProvider": "BIC",
+                                                            "url": "https://www.bic-code.org/facility-codes/nlrtmabcd/",
+                                                            "version": "2026-06-12"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "code": "NLRTMDEPO",
+                                        "codeProvider": "BIC",
+                                        "unLocode": "NLRTM",
+                                        "countryCode": "NL",
+                                        "facilityManaged": false,
+                                        "operator": {
+                                            "name": "Maas Depot Services"
+                                        },
+                                        "searchScore": 42.5,
+                                        "facility": {
+                                            "name": "Rotterdam Empty Depot",
+                                            "address": {
+                                                "street": "Eemhavenweg 40",
+                                                "city": "Rotterdam",
+                                                "state": "South Holland",
+                                                "postcode": "3089KH",
+                                                "country": "Netherlands"
+                                            },
+                                            "formattedAddress": "Eemhavenweg 40, Rotterdam, South Holland, 3089KH, Netherlands",
+                                            "geographicalCoordinate": {
+                                                "latitude": "51.889",
+                                                "longitude": "4.351"
+                                            },
+                                            "geographicalFeature": {}
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
@@ -884,10 +1498,10 @@
         },
         "/facilities/request": {
             "post": {
-                "summary": "Change Request - Submit/amend an edit to an existing facility",
-                "description": "Submit (or same-day amend) a change request for an existing facility: any mix of field changes, a proposed coordinate, and/or a proposed geofence (GeoJSON FeatureCollection). Requires the contributor group. Body: facilityCode, codeProvider, trustGrade, and at least one of fieldChanges / proposedCoordinate / geoJson.",
+                "summary": "Request New Facility",
+                "description": "Asks for a facility that is not yet in the database to be added. The request is reviewed before the facility is created.\n\nTo ask for a specific code, send it as `code`: the UN/LOCODE followed by 4 letters. If that code is already in use, already requested, or belonged to a closed facility, the request is refused with a `409`. Leave `code` out to have a free code chosen.\n\nThe response gives the candidate code. It becomes the facility's code only when the request is approved.\n\nYour account needs contributor permission.",
                 "tags": [
-                    "Change Requests"
+                    "Facility Request"
                 ],
                 "security": [
                     {
@@ -896,22 +1510,474 @@
                 ],
                 "requestBody": {
                     "required": true,
-                    "description": "Change request payload",
                     "content": {
                         "application/json": {
                             "schema": {
-                                "type": "object"
+                                "$ref": "#/components/schemas/FacilityRequestPost"
+                            },
+                            "example": {
+                                "code": "NLRTMBARG",
+                                "codeProvider": "BIC",
+                                "unLocode": "NLRTM",
+                                "operator": {
+                                    "name": "Rotterdam Barge Operators"
+                                },
+                                "facility": {
+                                    "name": "Rotterdam Barge Terminal",
+                                    "address": {
+                                        "street": "Waalhaven Oostzijde 1",
+                                        "city": "Rotterdam",
+                                        "state": "South Holland",
+                                        "postcode": "3087BM",
+                                        "country": "Netherlands"
+                                    },
+                                    "geographicalCoordinate": {
+                                        "latitude": "51.8852",
+                                        "longitude": "4.4301"
+                                    },
+                                    "geographicalFeature": {
+                                        "type": "FeatureCollection",
+                                        "features": [
+                                            {
+                                                "type": "Feature",
+                                                "geometry": {
+                                                    "type": "Polygon",
+                                                    "coordinates": [
+                                                        [
+                                                            [
+                                                                4.4281,
+                                                                51.8842
+                                                            ],
+                                                            [
+                                                                4.4321,
+                                                                51.8842
+                                                            ],
+                                                            [
+                                                                4.4321,
+                                                                51.8862
+                                                            ],
+                                                            [
+                                                                4.4281,
+                                                                51.8862
+                                                            ],
+                                                            [
+                                                                4.4281,
+                                                                51.8842
+                                                            ]
+                                                        ]
+                                                    ]
+                                                },
+                                                "properties": {
+                                                    "category": "FACILITY",
+                                                    "trustGrade": "FACILITY_PROVIDED"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                "facilityTrustGrade": "OWNER",
+                                "remarks": "New barge terminal, opened Q2 2026"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Request submitted for review",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NewFacilityRequestResponse"
+                                },
+                                "example": {
+                                    "message": "success",
+                                    "candidateCode": "NLRTMBARG"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Missing field 'unLocode'"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account does not have contributor permission",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Forbidden"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "The requested code is already in use, already requested, or belonged to a closed facility",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Facility code NLRTMBARG already has an open proposal"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "summary": "Update Existing Facility",
+                "description": "Asks for a change to a facility, either one already in the database or one still waiting to be approved. The change is reviewed before it is applied.\n\nSend the facility's `code` and `codeProvider` with only the parts you want to change. Anything that already matches the facility is ignored, and an empty `geographicalFeature` asks for the geofence to be removed.\n\nYou can have one open request per facility per day: sending another on the same day updates the earlier one.\n\nYour account needs contributor permission.",
+                "tags": [
+                    "Facility Request"
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FacilityRequestPatch"
+                            },
+                            "example": {
+                                "code": "NLRTMABCD",
+                                "codeProvider": "BIC",
+                                "facility": {
+                                    "name": "Rotterdam-Zuid Terminal",
+                                    "geographicalCoordinate": {
+                                        "latitude": "51.885",
+                                        "longitude": "4.286"
+                                    }
+                                },
+                                "remarks": "Terminal was renamed in Q2 2026"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Request submitted for review",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ChangeRequestResponse"
+                                },
+                                "example": {
+                                    "message": "success"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Request must change something: the name, address, operator, coordinate or geofence"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account does not have contributor permission",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Forbidden"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Facility not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Facility code does not exist"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "summary": "Get Facility Requests",
+                "description": "Returns every open request on a facility, whoever made them, oldest first. A facility with no open requests gives an empty list.\n\nEach request carries only the fields for its `requestType`: see the response schema.\n\nPass `requestId` to get just one of your own requests, including after it has been decided.",
+                "tags": [
+                    "Facility Request"
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "facilityCode",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/components/schemas/FacilityCode"
+                        }
+                    },
+                    {
+                        "name": "codeProvider",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/components/schemas/CodeProvider"
+                        }
+                    },
+                    {
+                        "name": "requestId",
+                        "in": "query",
+                        "required": false,
+                        "description": "Return just this one of your requests",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The facility's open requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ChangeRequestList"
+                                },
+                                "example": {
+                                    "requests": [
+                                        {
+                                            "requestId": "3f9a1c0e7b2d4a6c8e1f0a2b3c4d5e6f",
+                                            "requestType": "UPDATE",
+                                            "remarks": "Terminal was renamed in Q2 2026",
+                                            "requesterGivenName": "Ana",
+                                            "initialUploadDatetime": "2026-11-18T10:40:31Z",
+                                            "lastUpdateDatetime": "2026-11-18T10:40:31Z",
+                                            "changes": {
+                                                "facility": {
+                                                    "name": "Rotterdam-Zuid Terminal",
+                                                    "geographicalCoordinate": {
+                                                        "latitude": "51.885",
+                                                        "longitude": "4.286"
+                                                    }
+                                                }
+                                            },
+                                            "endorsementCount": 2,
+                                            "youEndorsed": false,
+                                            "youRequested": false
+                                        },
+                                        {
+                                            "requestId": "8b2e4d6f0a1c3e5a7c9e1b3d5f7a9c1e",
+                                            "requestType": "UPDATE",
+                                            "remarks": "",
+                                            "requesterGivenName": "Sam",
+                                            "initialUploadDatetime": "2026-11-20T08:12:05Z",
+                                            "lastUpdateDatetime": "2026-11-20T08:12:05Z",
+                                            "changes": {
+                                                "facility": {
+                                                    "geographicalFeature": {
+                                                        "type": "FeatureCollection",
+                                                        "features": [
+                                                            {
+                                                                "type": "Feature",
+                                                                "geometry": {
+                                                                    "type": "Polygon",
+                                                                    "coordinates": [
+                                                                        [
+                                                                            [
+                                                                                4.281,
+                                                                                51.882
+                                                                            ],
+                                                                            [
+                                                                                4.291,
+                                                                                51.882
+                                                                            ],
+                                                                            [
+                                                                                4.291,
+                                                                                51.889
+                                                                            ],
+                                                                            [
+                                                                                4.281,
+                                                                                51.889
+                                                                            ],
+                                                                            [
+                                                                                4.281,
+                                                                                51.882
+                                                                            ]
+                                                                        ]
+                                                                    ]
+                                                                },
+                                                                "properties": {
+                                                                    "category": "FACILITY",
+                                                                    "trustGrade": "REVIEW_PANEL",
+                                                                    "remarks": ""
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "operator": {
+                                                    "name": "Rotterdam Barge Services"
+                                                }
+                                            },
+                                            "endorsementCount": 0,
+                                            "youEndorsed": false,
+                                            "youRequested": true
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Query Parameters must include both 'facilityCode' and 'codeProvider'"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No request of yours with that requestId",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Request not found"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete Request",
+                "description": "Deletes one of your own requests while it is still open, taking it out of review.\n\nA request that has already been decided cannot be deleted.",
+                "tags": [
+                    "Facility Request"
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ChangeRequestDelete"
+                            },
+                            "example": {
+                                "facilityCode": "NLRTMABCD",
+                                "codeProvider": "BIC",
+                                "requestId": "8b2e4d6f0a1c3e5a7c9e1b3d5f7a9c1e"
                             }
                         }
                     }
                 },
                 "responses": {
                     "200": {
-                        "description": "201 created",
+                        "description": "Request deleted",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "success"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "message": "success"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Body must include facilityCode, codeProvider and requestId"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The request is someone else's",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "You can only delete your own request"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Request not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Request not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "The request has already been decided",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Only a pending request can be deleted"
                                 }
                             }
                         }
@@ -919,12 +1985,12 @@
                 }
             }
         },
-        "/facilities/request/new": {
+        "/facilities/request/close-facility": {
             "post": {
-                "summary": "Change Request - Propose a brand-new facility",
-                "description": "Propose a new facility. Body: proposedFacility (POST /facilities shape, unLocode mandatory, no code), optional geoJson boundary, trustGrade, remarks. A candidate code is allocated and returned; it is NOT accepted until an approver confirms the request.",
+                "summary": "Close Existing Facility",
+                "description": "Asks for a facility to be closed because it has closed or is no longer in use. The request is reviewed before the facility is closed. Once closed, its code is never given to another facility.\n\nYou can have one open close request per facility: asking again updates it.\n\nYour account needs contributor permission.",
                 "tags": [
-                    "Change Requests"
+                    "Facility Request"
                 ],
                 "security": [
                     {
@@ -933,22 +1999,179 @@
                 ],
                 "requestBody": {
                     "required": true,
-                    "description": "Proposed facility payload",
                     "content": {
                         "application/json": {
                             "schema": {
-                                "type": "object"
+                                "$ref": "#/components/schemas/CloseFacilityRequest"
+                            },
+                            "example": {
+                                "facilityCode": "NLRTMABCD",
+                                "codeProvider": "BIC",
+                                "facilityTrustGrade": "ON_BEHALF",
+                                "remarks": "Terminal closed in March 2026"
                             }
                         }
                     }
                 },
                 "responses": {
-                    "200": {
-                        "description": "201 created (candidateCode returned)",
+                    "201": {
+                        "description": "Request submitted for review",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "success"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "message": "success"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Body must include facilityCode and codeProvider (BIC|SMDG)"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account does not have contributor permission",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Forbidden"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Facility not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Facility code does not exist"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/facilities/request/alias": {
+            "post": {
+                "summary": "Alias Existing Facility",
+                "description": "Asks for a facility code to become an alias of another code, when both are the same facility. The request is reviewed first. Once approved, the alias code keeps working and leads to the facility under `aliasMasterCode`.\n\nBoth codes must belong to the same code provider. You can have one open alias request per facility: asking again updates it.\n\nYour account needs contributor permission.",
+                "tags": [
+                    "Facility Request"
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AliasFacilityRequest"
+                            },
+                            "example": {
+                                "facilityCode": "NLRTMOLDX",
+                                "codeProvider": "BIC",
+                                "aliasMasterCode": "NLRTMABCD",
+                                "facilityTrustGrade": "OWNER",
+                                "remarks": "Same terminal listed twice"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Request submitted for review",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "success"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "message": "success"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "A facility code cannot be an alias of itself"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account does not have contributor permission",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Forbidden"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "One of the two codes does not exist",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "Facility code NLRTMWXYZ does not exist under BIC"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "The alias is not allowed, for example because aliasMasterCode is itself an alias",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorMessage"
+                                },
+                                "example": {
+                                    "message": "master NLRTMWXYZ is itself an alias of NLRTMABCD; alias NLRTMOLDX to NLRTMABCD instead"
                                 }
                             }
                         }
@@ -1124,7 +2347,7 @@
             },
             "Facility": {
                 "type": "object",
-                "description": "Outlines the Facility, note if an 'aliasCode' is provided it indicates that a searched for code is deprecated in favour of the `code` see https://docs.bic-code.org/guides/bic-facility-code/alias-codes",
+                "description": "Outlines the Facility. If `aliasCode` is present, the code you looked up is an alias of `code`; use `code` instead. See https://docs.bic-code.org/guides/bic-facility-code/alias-codes",
                 "properties": {
                     "code": {
                         "$ref": "#/components/schemas/FacilityCode"
@@ -1184,34 +2407,6 @@
                     },
                     "operator": {
                         "$ref": "#/components/schemas/Operator"
-                    }
-                }
-            },
-            "FacilityPatch": {
-                "title": "Facility Patch Schema",
-                "type": "object",
-                "required": [
-                    "code",
-                    "codeProvider"
-                ],
-                "properties": {
-                    "code": {
-                        "$ref": "#/components/schemas/FacilityCode"
-                    },
-                    "codeProvider": {
-                        "$ref": "#/components/schemas/CodeProvider"
-                    },
-                    "facility": {
-                        "$ref": "#/components/schemas/FacilityDetails"
-                    },
-                    "operator": {
-                        "$ref": "#/components/schemas/Operator"
-                    },
-                    "codeRequested": {
-                        "title": "Code Requested",
-                        "type": "boolean",
-                        "description": "Indicates whether a new facility code was requested and created (true) or an existing facility was matched and returned (false)",
-                        "example": true
                     }
                 }
             },
@@ -1399,64 +2594,125 @@
                     }
                 }
             },
-            "TrustGrade": {
-                "title": "Trust Grade",
-                "description": "The provenance of the requested change, declared by the requester. Any trustGrade values inside submitted GeoJSON feature properties are ignored and replaced server-side with this value.",
+            "FacilityTrustGrade": {
+                "title": "Facility Trust Grade",
+                "description": "Who is asking: the facility owner or operator (OWNER), or someone acting on their behalf (ON_BEHALF)",
                 "type": "string",
                 "enum": [
-                    "FACILITY_PROVIDED",
-                    "LOCAL_KNOWLEDGE",
-                    "REVIEW_PANEL"
+                    "OWNER",
+                    "ON_BEHALF"
                 ],
-                "example": "LOCAL_KNOWLEDGE"
+                "example": "OWNER"
             },
-            "FieldChange": {
-                "title": "Field Change",
-                "description": "One proposed text-field change. 'before' is the value as seen at submission time so reviewers can detect the record changing underneath the request.",
+            "RequestedChanges": {
+                "title": "Requested Changes",
+                "description": "What a request asks for, in the same shape as the facility. On an UPDATE, only the parts that change, as a `PATCH /facilities/request` body takes them: an empty text value clears the field and an empty geographicalFeature asks for the geofence to be removed. On a NEW request, the whole facility as a `POST /facilities/request` body takes it, with its candidate code. Compare with `GET /facilities/{code}` for the facility as it is now.",
                 "type": "object",
-                "required": [
-                    "field",
-                    "after"
-                ],
                 "properties": {
-                    "field": {
-                        "type": "string",
-                        "description": "The facility field being changed",
-                        "enum": [
-                            "name",
-                            "street",
-                            "city",
-                            "state",
-                            "postcode",
-                            "country"
-                        ],
-                        "example": "city"
+                    "code": {
+                        "description": "NEW only: the candidate code",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityCode"
+                            }
+                        ]
                     },
-                    "label": {
-                        "type": "string",
-                        "description": "Optional display label for the field",
-                        "example": "City"
+                    "codeProvider": {
+                        "description": "NEW only",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CodeProvider"
+                            }
+                        ]
                     },
-                    "before": {
-                        "type": "string",
-                        "description": "The value as seen when the change was proposed",
-                        "example": "Rotterdam"
+                    "unLocode": {
+                        "description": "NEW only",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/UnLocode"
+                            }
+                        ]
                     },
-                    "after": {
-                        "type": "string",
-                        "description": "The proposed new value",
-                        "example": "Rotterdam-Zuid"
+                    "facility": {
+                        "type": "object",
+                        "description": "On an UPDATE, only the parts that change",
+                        "properties": {
+                            "name": {
+                                "title": "Facility Name",
+                                "type": "string",
+                                "maxLength": 70,
+                                "example": "Rotterdam-Zuid Terminal"
+                            },
+                            "address": {
+                                "$ref": "#/components/schemas/Address"
+                            },
+                            "geographicalCoordinate": {
+                                "$ref": "#/components/schemas/GeographicalCoordinate"
+                            },
+                            "geographicalFeature": {
+                                "$ref": "#/components/schemas/GeographicalFeature"
+                            }
+                        }
+                    },
+                    "operator": {
+                        "$ref": "#/components/schemas/Operator"
                     }
                 }
             },
-            "ChangeRequestPost": {
-                "title": "Change Request Post Schema",
-                "description": "A change request against an EXISTING facility. Must include at least one of fieldChanges, proposedCoordinate or geoJson. One request per facility per user per day: re-submitting the same day amends the earlier request in place.",
+            "FacilityRequestPatch": {
+                "title": "Facility Request Patch Schema",
+                "description": "The facility's code and code provider with only the parts to change, in the same shape as the facility, plus the request fields. Every feature of a geographicalFeature you send needs properties.trustGrade: what that part of the geofence is based on.",
+                "type": "object",
+                "required": [
+                    "code",
+                    "codeProvider"
+                ],
+                "properties": {
+                    "code": {
+                        "$ref": "#/components/schemas/FacilityCode"
+                    },
+                    "codeProvider": {
+                        "$ref": "#/components/schemas/CodeProvider"
+                    },
+                    "facility": {
+                        "type": "object",
+                        "description": "Only the parts to change. An empty geographicalFeature asks for the geofence to be removed.",
+                        "properties": {
+                            "name": {
+                                "title": "Facility Name",
+                                "type": "string",
+                                "maxLength": 70,
+                                "example": "Rotterdam-Zuid Terminal"
+                            },
+                            "address": {
+                                "$ref": "#/components/schemas/Address"
+                            },
+                            "geographicalCoordinate": {
+                                "$ref": "#/components/schemas/GeographicalCoordinate"
+                            },
+                            "geographicalFeature": {
+                                "$ref": "#/components/schemas/GeographicalFeature"
+                            }
+                        }
+                    },
+                    "operator": {
+                        "$ref": "#/components/schemas/Operator"
+                    },
+                    "remarks": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "description": "Optional note shown to reviewers (max 150 characters)",
+                        "example": "Terminal was renamed in Q2 2026"
+                    }
+                }
+            },
+            "CloseFacilityRequest": {
+                "title": "Close Facility Request Schema",
                 "type": "object",
                 "required": [
                     "facilityCode",
                     "codeProvider",
-                    "trustGrade"
+                    "facilityTrustGrade"
                 ],
                 "properties": {
                     "facilityCode": {
@@ -1465,87 +2721,293 @@
                     "codeProvider": {
                         "$ref": "#/components/schemas/CodeProvider"
                     },
-                    "trustGrade": {
-                        "$ref": "#/components/schemas/TrustGrade"
+                    "facilityTrustGrade": {
+                        "$ref": "#/components/schemas/FacilityTrustGrade"
                     },
                     "remarks": {
                         "type": "string",
                         "maxLength": 150,
-                        "description": "Optional free-text note shown to reviewers (sanitised, max 150 characters)",
-                        "example": "Terminal was renamed in Q2 2026"
-                    },
-                    "fieldChanges": {
-                        "type": "array",
-                        "description": "Proposed name/address changes",
-                        "items": {
-                            "$ref": "#/components/schemas/FieldChange"
-                        }
-                    },
-                    "proposedCoordinate": {
-                        "type": "object",
-                        "description": "Proposed new facility coordinate (WGS-84 decimal degrees)",
-                        "required": [
-                            "latitude",
-                            "longitude"
-                        ],
-                        "properties": {
-                            "latitude": {
-                                "type": "number",
-                                "example": 51.885
-                            },
-                            "longitude": {
-                                "type": "number",
-                                "example": 4.286
-                            }
-                        }
-                    },
-                    "geoJson": {
-                        "description": "Proposed geofence as a GeoJSON FeatureCollection (Polygon features only; coordinates in [longitude, latitude] order)",
+                        "description": "Optional note shown to reviewers: why the facility has closed or is no longer in use",
+                        "example": "Terminal closed in March 2026"
+                    }
+                }
+            },
+            "AliasFacilityRequest": {
+                "title": "Alias Facility Request Schema",
+                "type": "object",
+                "required": [
+                    "facilityCode",
+                    "codeProvider",
+                    "aliasMasterCode",
+                    "facilityTrustGrade"
+                ],
+                "properties": {
+                    "facilityCode": {
+                        "description": "The code that should become an alias",
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/GeographicalFeature"
+                                "$ref": "#/components/schemas/FacilityCode"
+                            }
+                        ]
+                    },
+                    "codeProvider": {
+                        "$ref": "#/components/schemas/CodeProvider"
+                    },
+                    "aliasMasterCode": {
+                        "description": "The code to keep: the alias will lead to this facility",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityCode"
+                            }
+                        ]
+                    },
+                    "facilityTrustGrade": {
+                        "$ref": "#/components/schemas/FacilityTrustGrade"
+                    },
+                    "remarks": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "description": "Optional note shown to reviewers: why the two codes are the same facility",
+                        "example": "Same terminal listed twice"
+                    }
+                }
+            },
+            "ChangeRequestResponse": {
+                "title": "Change Request Response Schema",
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "success"
+                    },
+                    "amendedProposal": {
+                        "type": "boolean",
+                        "description": "Only returned, as true, when the facility is your own open new-facility proposal: the change was folded into that proposal instead of being filed as a separate request.",
+                        "example": true
+                    }
+                }
+            },
+            "ChangeRequest": {
+                "title": "Facility Request",
+                "description": "One request on a facility. Every request has the fields marked required. What it asks for depends on `requestType`, and only the fields for that type are present:\n\n- `UPDATE`: `changes`, holding only what changes, in the same shape as a `PATCH /facilities/request` body.\n- `NEW`: `changes`, the whole facility in the same shape as a `POST /facilities/request` body, and `facilityTrustGrade`.\n- `CLOSE`: `facilityTrustGrade`.\n- `ALIAS`: `aliasMasterCode` and `facilityTrustGrade`.\n\nA requested geofence carries its trust grade on each feature, as properties.trustGrade.\n\n`closingReason` and `rejectionReason` appear only when you fetch one of your own requests by `requestId` after it has been decided.",
+                "type": "object",
+                "required": [
+                    "requestId",
+                    "requestType",
+                    "remarks",
+                    "requesterGivenName",
+                    "initialUploadDatetime",
+                    "lastUpdateDatetime",
+                    "endorsementCount",
+                    "youEndorsed",
+                    "youRequested"
+                ],
+                "properties": {
+                    "requestId": {
+                        "type": "string",
+                        "description": "Identifies the request, before and after it is decided. Use it to fetch or delete your own request.",
+                        "example": "3f9a1c0e7b2d4a6c8e1f0a2b3c4d5e6f"
+                    },
+                    "requestType": {
+                        "type": "string",
+                        "description": "UPDATE: a change to the facility. NEW: a proposed new facility. CLOSE: the facility should be closed. ALIAS: the code should become an alias of aliasMasterCode.",
+                        "enum": [
+                            "UPDATE",
+                            "NEW",
+                            "CLOSE",
+                            "ALIAS"
+                        ],
+                        "example": "UPDATE"
+                    },
+                    "remarks": {
+                        "type": "string",
+                        "description": "The requester's note to reviewers, empty when none was given",
+                        "example": "Terminal was renamed in Q2 2026"
+                    },
+                    "requesterGivenName": {
+                        "type": "string",
+                        "description": "First name of the person who made the request, empty when unknown",
+                        "example": "Ana"
+                    },
+                    "initialUploadDatetime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "When the request was made",
+                        "example": "2026-11-18T10:40:31Z"
+                    },
+                    "lastUpdateDatetime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "When the request was last changed",
+                        "example": "2026-11-18T10:40:31Z"
+                    },
+                    "changes": {
+                        "description": "UPDATE or NEW: what the request asks for",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RequestedChanges"
+                            }
+                        ]
+                    },
+                    "facilityTrustGrade": {
+                        "description": "NEW, CLOSE and ALIAS: whether the requester is the facility owner or acts on their behalf",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityTrustGrade"
+                            }
+                        ]
+                    },
+                    "aliasMasterCode": {
+                        "description": "ALIAS only: the code this facility's code should become an alias of",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityCode"
+                            }
+                        ]
+                    },
+                    "aliasedFrom": {
+                        "description": "The code the request was made on, when that code has since become an alias of this facility",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityCode"
+                            }
+                        ]
+                    },
+                    "endorsementCount": {
+                        "type": "integer",
+                        "description": "How many people have endorsed the request",
+                        "example": 2
+                    },
+                    "youEndorsed": {
+                        "type": "boolean",
+                        "description": "Whether you have endorsed the request",
+                        "example": false
+                    },
+                    "youRequested": {
+                        "type": "boolean",
+                        "description": "Whether you made the request",
+                        "example": true
+                    },
+                    "closingReason": {
+                        "type": "string",
+                        "description": "Only on a decided request: APPROVED, REJECTED, MERGED (folded into a proposal for the same new facility) or REVIEWED (closed when another request on the facility was approved)",
+                        "enum": [
+                            "APPROVED",
+                            "REJECTED",
+                            "MERGED",
+                            "REVIEWED"
+                        ],
+                        "example": "REJECTED"
+                    },
+                    "rejectionReason": {
+                        "type": "string",
+                        "description": "Only on a rejected request: the reviewer's reason",
+                        "example": "The terminal kept its name; the new sign belongs to the operator."
+                    }
+                }
+            },
+            "ChangeRequestList": {
+                "title": "Facility Requests",
+                "type": "object",
+                "properties": {
+                    "requests": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChangeRequest"
+                        }
+                    }
+                }
+            },
+            "ChangeRequestDelete": {
+                "title": "Change Request Delete Schema",
+                "type": "object",
+                "required": [
+                    "facilityCode",
+                    "codeProvider",
+                    "requestId"
+                ],
+                "properties": {
+                    "facilityCode": {
+                        "$ref": "#/components/schemas/FacilityCode"
+                    },
+                    "codeProvider": {
+                        "$ref": "#/components/schemas/CodeProvider"
+                    },
+                    "requestId": {
+                        "type": "string",
+                        "description": "The request to delete, from GET /facilities/request",
+                        "example": "3f9a1c0e7b2d4a6c8e1f0a2b3c4d5e6f"
+                    }
+                }
+            },
+            "FacilityRequestPost": {
+                "title": "Facility Request Post Schema",
+                "description": "The new facility, in the same shape as the facility, plus the request fields. Every feature of a geographicalFeature you send needs properties.trustGrade: what that part of the geofence is based on.",
+                "type": "object",
+                "required": [
+                    "codeProvider",
+                    "unLocode",
+                    "facility",
+                    "operator",
+                    "facilityTrustGrade"
+                ],
+                "properties": {
+                    "code": {
+                        "description": "Optional. The code you want: the UN/LOCODE followed by 4 letters. Leave it out to have a free code chosen.",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityCode"
+                            }
+                        ]
+                    },
+                    "codeProvider": {
+                        "$ref": "#/components/schemas/CodeProvider"
+                    },
+                    "unLocode": {
+                        "$ref": "#/components/schemas/UnLocode"
+                    },
+                    "facility": {
+                        "$ref": "#/components/schemas/FacilityDetails"
+                    },
+                    "operator": {
+                        "$ref": "#/components/schemas/Operator"
+                    },
+                    "facilityTrustGrade": {
+                        "$ref": "#/components/schemas/FacilityTrustGrade"
+                    },
+                    "remarks": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "description": "Optional note shown to reviewers (max 150 characters)",
+                        "example": "New barge terminal, opened Q2 2026"
+                    }
+                }
+            },
+            "NewFacilityRequestResponse": {
+                "title": "New Facility Request Response Schema",
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "success"
+                    },
+                    "candidateCode": {
+                        "description": "The code proposed for the facility. It is not an accepted code until a reviewer approves the request.",
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/FacilityCode"
                             }
                         ]
                     }
                 }
             },
-            "NewFacilityRequestPost": {
-                "title": "New Facility Request Post Schema",
-                "description": "A proposal for a brand-new facility. The proposedFacility uses the same shape as POST /facilities (unLocode is mandatory, no code is posted). A candidate facility code is allocated and returned immediately, but it is NOT an accepted code until a reviewer confirms the request.",
+            "ErrorMessage": {
+                "title": "Error Message",
                 "type": "object",
-                "required": [
-                    "proposedFacility",
-                    "trustGrade"
-                ],
                 "properties": {
-                    "proposedFacility": {
-                        "$ref": "#/components/schemas/FacilityPost"
-                    },
-                    "geoJson": {
-                        "description": "Proposed geofence as a GeoJSON FeatureCollection (may also be supplied as proposedFacility.facility.geographicalFeature)",
-                        "allOf": [
-                            {
-                                "$ref": "#/components/schemas/GeographicalFeature"
-                            }
-                        ]
-                    },
-                    "trustGrade": {
-                        "$ref": "#/components/schemas/TrustGrade"
-                    },
-                    "proposerRole": {
-                        "type": "string",
-                        "description": "Why the requester is proposing this facility: they are the facility owner/operator, or they act on the owner's behalf",
-                        "enum": [
-                            "OWNER",
-                            "ON_BEHALF"
-                        ],
-                        "example": "OWNER"
-                    },
-                    "remarks": {
-                        "type": "string",
-                        "maxLength": 150,
-                        "description": "Optional free-text note shown to reviewers (sanitised, max 150 characters)",
-                        "example": "New barge terminal, opened Q2 2026"
+                    "message": {
+                        "description": "Plain text explanation of issue",
+                        "type": "string"
                     }
                 }
             }
